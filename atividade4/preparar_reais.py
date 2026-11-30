@@ -3,7 +3,7 @@
 # por valor do notebook.
 #
 # Por que fotos reais: o modelo treinado só no dataset sintético erra muito em fotos de celular. As fotos de teste
-# medem esse erro, e as de treino e validação entram numa segunda etapa de transfer learning.
+# final medem esse erro, e as de treino e validação entram numa segunda etapa de fine-tuning.
 #
 # Uso: python preparar_reais.py <pasta dataset/ do download> reais
 import json, glob, os, sys, shutil
@@ -51,7 +51,7 @@ sessoes.sort(key=lambda s: (-s[0][2], s[0][0]))
 # Teste: a melhor foto de cada uma das 10 sessões com mais moedas. Uma foto por sessão, para que o teste cubra
 # 10 conjuntos de moedas diferentes em vez de 10 arranjos do mesmo conjunto.
 teste = [s[0] for s in sessoes[:10]]
-# Demonstração: uma foto com 11 moedas e duas das poucas com moeda de 1 real, de sessões fora do teste.
+# Demonstração: uma foto com 11 moedas e duas das poucas com moeda de 1real, de sessões fora do teste.
 nomes_demo = ("80_1477850610", "150_1477864224", "130_1477863000")
 demo = [x for x in r if os.path.basename(x[4])[:-5] in nomes_demo]
 
